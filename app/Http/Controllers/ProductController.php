@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProductRequest;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,7 @@ class ProductController extends Controller
         return view('product.addProduct');
     }
 
-    public function submit(Request $request){
+    public function submit(ProductRequest $request){
         // dd($request->all());
 
         // $product = new Product();
@@ -23,10 +24,21 @@ class ProductController extends Controller
 
         // $product->save();
 
+        $name = $request->name;
+        $price = $request->price;
+        $description = $request->description;
+
+        $img = null;
+
+        if( $request->file('img') ){
+            $img = $request->file('img')->store('img', 'public');
+        }
+
         Product::create([
-            'name' => $request->name,
-            'price' => $request->price,
-            'description' => $request->description,
+            'name' => $name,
+            'price' => $price,
+            'description' => $description,
+            'img' => $img
         ]);
 
         return redirect(route('thankYou'));

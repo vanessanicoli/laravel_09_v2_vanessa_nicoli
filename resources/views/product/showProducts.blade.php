@@ -23,15 +23,7 @@
     <div class="row justify-content-center">
         @foreach ($products as $product)            
         <div class="col-12 col-md-4 d-flex justify-content-center align-content-center mb-4">
-            <div class="card" style="width: 18rem;">
-                <div class="card-body">
-                    <h5 class="card-title text-bl text-uppercase text-center fs-3 fw-bolder">{{ $product->name }}</h5>
-                    <h6 class="card-subtitle mb-2 fw-bold text-center fs-5">{{ $product->price }} €</h6>
-                    <div class="descr-custom">
-                        <p class="card-text">{{ $product->description }}</p>
-                    </div>
-                </div>
-            </div>
+            <x-card :product="$product"/>
         </div>
         @endforeach
     </div>
